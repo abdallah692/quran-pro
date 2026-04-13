@@ -1,0 +1,185 @@
+<!-- Hidden container for measuring how many ayahs fit per page -->
+<div class="measure-container" #measureContainer></div>
+
+<main class="viewer">
+  @if (surahNumber() === null) {
+    <div class="empty-state">
+      <div class="ornament-frame">
+        <div class="ornament-star">&#xFD3F;</div>
+        <h2>القرآن الكريم</h2>
+        <p class="subtitle">Quran Pro</p>
+        <p class="hint">Select a surah to begin reading</p>
+        <div class="ornament-star">&#xFD3E;</div>
+      </div>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error-state">
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (surah(); as s) {
+    <div class="spread-wrapper">
+      <!-- RTL: Next arrow on the LEFT side -->
+      @if (currentPageIndex() + (isDualPage() && secondPage() ? 2 : 1) < totalPages()) {
+        <button class="page-arrow page-arrow-next" (click)="nextPage()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+          </svg>
+        </button>
+      }
+
+      <!-- Pages area (RTL direction): current page on RIGHT, next on LEFT -->
+      <div
+        class="pages-area"
+        [class.dual]="isDualPage() && secondPage()"
+        [class.flip-next]="pageTransition() === 'flip-next'"
+        [class.flip-prev]="pageTransition() === 'flip-prev'"
+      >
+        <!-- Current page (appears on the RIGHT in RTL) -->
+        @if (currentPage(); as pg) {
+          <div class="page-card page-right">
+            <div class="page-number-top">{{ currentPageIndex() + 1 }}</div>
+
+            @if (isFirstPage(currentPageIndex())) {
+              <div class="surah-frame">
+                <div class="frame-outer">
+                  <span class="frame-corner corner-tr">&#xFD3F;</span>
+                  <span class="frame-corner corner-tl">&#xFD3E;</span>
+                  <span class="frame-corner corner-br">&#xFD3E;</span>
+                  <span class="frame-corner corner-bl">&#xFD3F;</span>
+                  <div class="frame-inner">
+                    <div class="frame-decor-line">
+                      <span class="decor-side"></span>
+                      <span class="decor-diamond">&#x2756;</span>
+                      <span class="decor-side"></span>
+                    </div>
+                    <div class="surah-title-ar">{{ s.name }}</div>
+                    <div class="surah-title-en">{{ s.englishName }}</div>
+                    <div class="surah-meta">
+                      <span>{{ s.englishNameTranslation }}</span>
+                      <span class="meta-dot"></span>
+                      <span>{{ s.numberOfAyahs }} Ayahs</span>
+                      <span class="meta-dot"></span>
+                      <span>{{ s.revelationType }}</span>
+                    </div>
+                    <div class="frame-decor-line">
+                      <span class="decor-side"></span>
+                      <span class="decor-diamond">&#x2756;</span>
+                      <span class="decor-side"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              @if (showBismillah()) {
+                <div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+              }
+            }
+
+            <div class="ayahs-flow">
+              @for (ayah of pg.ayahs; track ayah.numberInSurah) {<span
+                  class="ayah-segment"
+                  [id]="'ayah-' + ayah.numberInSurah"
+                  [class.playing]="isPlayingAyah(ayah.numberInSurah)"
+                  [class.bookmarked]="isBookmarked(ayah.numberInSurah)"
+                  (click)="onAyahClick(ayah.numberInSurah)"
+                >{{ ayah.text }}</span><span
+                  class="ayah-num"
+                  [class.playing]="isPlayingAyah(ayah.numberInSurah)"
+                  (click)="toggleBookmark($event, ayah.numberInSurah)"
+                ><span class="num-inner" [class.bm]="isBookmarked(ayah.numberInSurah)">{{ ayah.numberInSurah }}</span></span>
+              }
+            </div>
+
+            <div class="page-footer">
+              <span class="footer-line"></span>
+              <span class="page-label">{{ currentPageIndex() + 1 }} / {{ totalPages() }}</span>
+              <span class="footer-line"></span>
+            </div>
+          </div>
+        }
+
+        <!-- Next page (appears on the LEFT in RTL — only in dual mode) -->
+        @if (secondPage(); as pg2) {
+          <div class="page-card page-left">
+            <div class="page-number-top">{{ currentPageIndex() + 2 }}</div>
+
+            @if (isFirstPage(currentPageIndex() + 1)) {
+              <div class="surah-frame">
+                <div class="frame-outer">
+                  <span class="frame-corner corner-tr">&#xFD3F;</span>
+                  <span class="frame-corner corner-tl">&#xFD3E;</span>
+                  <span class="frame-corner corner-br">&#xFD3E;</span>
+                  <span class="frame-corner corner-bl">&#xFD3F;</span>
+                  <div class="frame-inner">
+                    <div class="frame-decor-line">
+                      <span class="decor-side"></span>
+                      <span class="decor-diamond">&#x2756;</span>
+                      <span class="decor-side"></span>
+                    </div>
+                    <div class="surah-title-ar">{{ s.name }}</div>
+                    <div class="surah-title-en">{{ s.englishName }}</div>
+                    <div class="surah-meta">
+                      <span>{{ s.englishNameTranslation }}</span>
+                      <span class="meta-dot"></span>
+                      <span>{{ s.numberOfAyahs }} Ayahs</span>
+                      <span class="meta-dot"></span>
+                      <span>{{ s.revelationType }}</span>
+                    </div>
+                    <div class="frame-decor-line">
+                      <span class="decor-side"></span>
+                      <span class="decor-diamond">&#x2756;</span>
+                      <span class="decor-side"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              @if (showBismillah()) {
+                <div class="bismillah">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div>
+              }
+            }
+
+            <div class="ayahs-flow">
+              @for (ayah of pg2.ayahs; track ayah.numberInSurah) {<span
+                  class="ayah-segment"
+                  [id]="'ayah-' + ayah.numberInSurah"
+                  [class.playing]="isPlayingAyah(ayah.numberInSurah)"
+                  [class.bookmarked]="isBookmarked(ayah.numberInSurah)"
+                  (click)="onAyahClick(ayah.numberInSurah)"
+                >{{ ayah.text }}</span><span
+                  class="ayah-num"
+                  [class.playing]="isPlayingAyah(ayah.numberInSurah)"
+                  (click)="toggleBookmark($event, ayah.numberInSurah)"
+                ><span class="num-inner" [class.bm]="isBookmarked(ayah.numberInSurah)">{{ ayah.numberInSurah }}</span></span>
+              }
+            </div>
+
+            <div class="page-footer">
+              <span class="footer-line"></span>
+              <span class="page-label">{{ currentPageIndex() + 2 }} / {{ totalPages() }}</span>
+              <span class="footer-line"></span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- RTL: Previous arrow on the RIGHT side -->
+      @if (currentPageIndex() > 0) {
+        <button class="page-arrow page-arrow-prev" (click)="prevPage()">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+          </svg>
+        </button>
+      }
+    </div>
+  }
+</main>

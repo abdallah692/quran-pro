@@ -1,0 +1,42 @@
+<div class="app-layout" [class.sidebar-hidden]="!sidebarOpen()">
+  <!-- Sidebar overlay (mobile) -->
+  @if (sidebarOpen()) {
+    <div class="sidebar-overlay" (click)="closeSidebar()"></div>
+  }
+
+  <!-- Surah sidebar -->
+  <app-surah-list
+    [isOpen]="sidebarOpen()"
+    (surahSelected)="onSurahSelected($event)"
+    (closeSidebar)="closeSidebar()"
+  />
+
+  <!-- Main content area -->
+  <div class="main-area">
+    <!-- Top bar with sidebar toggle -->
+    <div class="top-bar">
+      <button class="toggle-sidebar-btn" (click)="toggleSidebar()" [title]="sidebarOpen() ? 'Hide surahs' : 'Show surahs'">
+        @if (sidebarOpen()) {
+          <!-- Close icon -->
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+          </svg>
+        } @else {
+          <!-- Menu icon -->
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+          </svg>
+        }
+        <span class="toggle-label">{{ sidebarOpen() ? 'Hide Surahs' : 'Show Surahs' }}</span>
+      </button>
+
+      <span class="top-bar-title">Quran Pro</span>
+    </div>
+
+    <!-- Viewer -->
+    <app-surah-viewer [surahNumber]="selectedSurah()" />
+
+    <!-- Bottom control bar -->
+    <app-audio-player (prevPage)="onPrevPage()" (nextPage)="onNextPage()" />
+  </div>
+</div>

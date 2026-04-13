@@ -1,0 +1,140 @@
+/* ============================================
+   QURAN PRO — Global Styles & Theme Variables
+   ============================================ */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---- Light Theme ---- */
+:root,
+[data-theme="light"] {
+  --accent: #c4a24e;
+  --accent-hover: #b39240;
+  --accent-10: rgba(196, 162, 78, 0.10);
+  --accent-15: rgba(196, 162, 78, 0.15);
+  --accent-20: rgba(196, 162, 78, 0.20);
+  --accent-30: rgba(196, 162, 78, 0.30);
+  --accent-40: rgba(196, 162, 78, 0.40);
+  --accent-light: rgba(196, 162, 78, 0.08);
+
+  --bg-primary: #faf8f4;
+  --card-bg: #ffffff;
+
+  --page-bg: #ffffff;
+  --page-border: #e8e2d8;
+  --page-shadow: 0 1px 12px rgba(0, 0, 0, 0.05);
+  --page-divider: #ece6dc;
+
+  /* Ayah highlight — visible warm glow */
+  --ayah-hover: rgba(196, 162, 78, 0.08);
+  --ayah-playing-bg: rgba(196, 162, 78, 0.18);
+
+  --text-primary: #2a2520;
+  --text-secondary: #6b6560;
+  --text-muted: #a09890;
+
+  --sidebar-bg: #f4f0ea;
+  --sidebar-header-bg: linear-gradient(180deg, #efe9e0, #f4f0ea);
+  --sidebar-text: #2a2520;
+  --sidebar-text-secondary: #6b6560;
+  --sidebar-text-muted: #a09890;
+  --sidebar-hover: rgba(196, 162, 78, 0.08);
+  --sidebar-btn-bg: rgba(196, 162, 78, 0.06);
+  --sidebar-btn-border: rgba(196, 162, 78, 0.15);
+  --sidebar-btn-hover: rgba(196, 162, 78, 0.12);
+  --sidebar-input-bg: #ffffff;
+  --sidebar-input-border: #e0d8ce;
+  --sidebar-input-focus: #ffffff;
+
+  --bar-bg: #ffffff;
+  --bar-border: #ece6dc;
+  --btn-bg: rgba(196, 162, 78, 0.06);
+  --btn-border: rgba(196, 162, 78, 0.18);
+  --btn-hover-bg: rgba(196, 162, 78, 0.12);
+
+  --progress-bg: rgba(196, 162, 78, 0.15);
+
+  --dropdown-bg: #ffffff;
+  --dropdown-border: #e0d8ce;
+  --hover-bg: rgba(196, 162, 78, 0.08);
+}
+
+/* ---- Dark Theme ---- */
+[data-theme="dark"] {
+  --accent: #d4b050;
+  --accent-hover: #e0bc5a;
+  --accent-10: rgba(212, 176, 80, 0.10);
+  --accent-15: rgba(212, 176, 80, 0.15);
+  --accent-20: rgba(212, 176, 80, 0.20);
+  --accent-30: rgba(212, 176, 80, 0.30);
+  --accent-40: rgba(212, 176, 80, 0.40);
+  --accent-light: rgba(212, 176, 80, 0.08);
+
+  --bg-primary: #131210;
+  --card-bg: #1c1a17;
+
+  --page-bg: #1c1a17;
+  --page-border: #2c2822;
+  --page-shadow: 0 1px 12px rgba(0, 0, 0, 0.3);
+  --page-divider: #2c2822;
+
+  --ayah-hover: rgba(212, 176, 80, 0.07);
+  --ayah-playing-bg: rgba(212, 176, 80, 0.15);
+
+  --text-primary: #e8e0d4;
+  --text-secondary: #9a9490;
+  --text-muted: #5e5850;
+
+  --sidebar-bg: #181614;
+  --sidebar-header-bg: linear-gradient(180deg, #141210, #181614);
+  --sidebar-text: #e0d8cc;
+  --sidebar-text-secondary: #8a8480;
+  --sidebar-text-muted: #5a5450;
+  --sidebar-hover: rgba(212, 176, 80, 0.06);
+  --sidebar-btn-bg: rgba(255, 255, 255, 0.04);
+  --sidebar-btn-border: rgba(255, 255, 255, 0.06);
+  --sidebar-btn-hover: rgba(255, 255, 255, 0.08);
+  --sidebar-input-bg: rgba(255, 255, 255, 0.04);
+  --sidebar-input-border: rgba(255, 255, 255, 0.06);
+  --sidebar-input-focus: rgba(255, 255, 255, 0.08);
+
+  --bar-bg: #181614;
+  --bar-border: #2c2822;
+  --btn-bg: rgba(255, 255, 255, 0.04);
+  --btn-border: rgba(255, 255, 255, 0.06);
+  --btn-hover-bg: rgba(255, 255, 255, 0.08);
+
+  --progress-bg: rgba(212, 176, 80, 0.12);
+
+  --dropdown-bg: #1c1a17;
+  --dropdown-border: #2c2822;
+  --hover-bg: rgba(212, 176, 80, 0.08);
+}
+
+/* ---- Base ---- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+::selection {
+  background: var(--accent-30);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

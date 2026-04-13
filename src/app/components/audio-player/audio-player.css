@@ -1,0 +1,224 @@
+.control-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 16px;
+  background: var(--bar-bg);
+  border-top: 1px solid var(--bar-border);
+  flex-shrink: 0;
+  z-index: 100;
+  min-height: 48px;
+}
+
+/* ---- Reciter (left) ---- */
+.reciter-section {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.reciter-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: 'Amiri', serif;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+
+.reciter-btn:hover {
+  border-color: var(--accent);
+  background: var(--btn-hover-bg);
+}
+
+.reciter-icon { color: var(--accent); }
+
+.reciter-name {
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dropdown-arrow {
+  font-size: 10px;
+  opacity: 0.5;
+  transition: transform 0.2s;
+}
+
+.dropdown-arrow.open { transform: rotate(180deg); }
+
+.reciter-dropdown {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  min-width: 250px;
+  background: var(--dropdown-bg);
+  border: 1px solid var(--dropdown-border);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 200;
+}
+
+.reciter-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: right;
+  transition: background 0.12s;
+  direction: rtl;
+}
+
+.reciter-option:hover { background: var(--hover-bg); }
+.reciter-option.active { background: var(--accent-10); }
+
+.option-name-ar {
+  font-family: 'Amiri', serif;
+  font-size: 15px;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.option-name-en {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.check-icon { color: var(--accent); }
+
+/* ---- Center controls ---- */
+.center-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 auto;
+}
+
+.ctrl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.ctrl-btn:hover {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+
+.play-btn {
+  width: 38px;
+  height: 38px;
+  background: var(--accent);
+  color: #fff;
+  margin: 0 3px;
+}
+
+.play-btn:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+.page-btn { color: var(--accent); }
+.page-btn:hover { background: var(--accent-10); }
+
+.mini-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- Right section ---- */
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.progress-mini {
+  width: 70px;
+  height: 4px;
+  background: var(--progress-bg);
+  border-radius: 2px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.progress-mini:hover { height: 6px; }
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.ayah-label {
+  font-family: 'Amiri', serif;
+  font-size: 13px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .control-bar {
+    padding: 5px 8px;
+    gap: 6px;
+    min-height: 44px;
+  }
+
+  .reciter-name {
+    max-width: 70px;
+    font-size: 12px;
+  }
+
+  .ctrl-btn { width: 30px; height: 30px; }
+  .play-btn { width: 34px; height: 34px; }
+
+  .progress-mini { width: 50px; }
+}
+
+@media (max-width: 480px) {
+  .control-bar {
+    padding: 4px 6px;
+    gap: 4px;
+    min-height: 40px;
+  }
+
+  .reciter-name { display: none; }
+  .reciter-btn { padding: 4px 8px; }
+
+  .right-section { display: none; }
+
+  .ctrl-btn { width: 28px; height: 28px; }
+  .play-btn { width: 32px; height: 32px; }
+
+  .reciter-dropdown {
+    min-width: 220px;
+  }
+}
